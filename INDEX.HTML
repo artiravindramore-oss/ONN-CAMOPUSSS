@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Architecture | Ultimate Campus Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-gradient: radial-gradient(circle at 0% 0%, #1e1b4b 0%, #090d16 70%);
+            --glass-panel: rgba(15, 23, 42, 0.45);
+            --glass-card: rgba(30, 41, 59, 0.35);
+            --glass-border: rgba(255, 255, 255, 0.07);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dark: #64748b;
+            
+            /* High-Intensity Accents */
+            --cls-primary: #6366f1; /* Neon Indigo */
+            --cls-tech: #06b6d4;    /* Cyber Cyan */
+            --cls-cultural: #ec4899;/* Electric Pink */
+            --cls-sports: #f97316;  /* Ignite Orange */
+            --cls-success: #10b981; /* Matrix Emerald */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body { 
+            background: var(--bg-gradient); 
+            color: var(--text-primary); 
+            min-height: 100vh; 
+            overflow: hidden; 
+            display: flex; 
+        }
+
+        /* Fluid Scrolling Profile */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+        /* ================= LAYER 1: CINEMATIC AUTHENTICATION ENTRY ================= */
+        #authGateway { 
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; 
+            background: var(--bg-dark); background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 0); background-size: 24px 24px;
+            z-index: 10000; display: flex; justify-content: center; align-items: center; 
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .auth-panel { 
+            background: var(--glass-panel); border: 1px solid var(--glass-border); 
+            backdrop-filter: blur(24px); padding: 50px; border-radius: 32px; 
+            width: 100%; max-width: 460px; box-shadow: 0 30px 60px -15px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+        .auth-brand { 
+            font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700; letter-spacing: -1.5px;
+            background: linear-gradient(135deg, #818cf8 0%, #22d3ee 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+        .auth-desc { color: var(--text-secondary); font-size: 14px; margin-bottom: 35px; }
+        
+        .input-group { position: relative; margin-bottom: 20px; text-align: left; }
+        .input-group i { position: absolute; left: 16px; top: 16px; color: var(--text-dark); width: 18px; height: 18px; }
+        .input-group input { 
+            width: 100%; padding: 16px 16px 16px 48px; background: rgba(5, 8, 16, 0.6); 
+            border: 1px solid var(--glass-border); border-radius: 14px; color: white; 
+            font-size: 14px; outline: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .input-group input:focus { border-color: var(--cls-primary); box-shadow: 0 0 25px rgba(99,102,241,0.25); background: rgba(5, 8, 16, 0.8); }
+        
+        .entry-btn { 
+            width: 100%; padding: 16px; background: linear-gradient(135deg, var(--cls-primary) 0%, #4f46e5 100%); 
+            color: white; border: none; border-radius: 14px; font-weight: 700; font-size: 16px; 
+            cursor: pointer; transition: all 0.3s ease; box-shadow: 0 8px 24px rgba(99,102,241,0.3);
+        }
+        .entry-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(99,102,241,0.5); }
+        .switch-auth { margin-top: 25px; color: var(--text-dark); font-size: 13px; cursor: pointer; transition: 0.2s; }
+        .switch-auth:hover { color: var(--text-secondary); }
+        .switch-auth span { color: var(--cls-primary); font-weight: 600; }
+
+        /* ================= LAYER 2: INTERACTIVE BACKBONE SHELL ================= */
+        #coreApplication { display: none; width: 100%; height: 100vh; grid-template-columns: 280px 1fr; }
+        
+        /* Persistent Console Navigation */
+        navigator { 
+            background: rgba(5, 8, 16, 0.3); border-right: 1px solid var(--glass-border); 
+            padding: 40px 24px; display: flex; flex-direction: column; justify-content: space-between; 
+        }
+        .nav-header { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -1px; display: flex; align-items: center; gap: 12px; }
+        .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 50px; }
+        .nav-node { 
+            padding: 14px 18px; border-radius: 14px; cursor: pointer; display: flex; align-items: center; 
+            gap: 14px; font-weight: 600; font-size: 15px; color: var(--text-secondary); transition: all 0.3s ease; 
+        }
+        .nav-node:hover { background: rgba(255,255,255,0.04); color: var(--text-primary); }
+        .nav-node.active { background: linear-gradient(135deg, var(--cls-primary) 0%, #4f46e5 100%); color: white; box-shadow: 0 10px 25px rgba(99,102,241,0.3); }
+        
+        .profile-badge { 
+            background: var(--glass-card); border: 1px solid var(--glass-border); padding: 16px; 
+            border-radius: 20px; display: flex; justify-content: space-between; align-items: center; 
+        }
+        .exit-node { background: transparent; border: none; color: #ef4444; cursor: pointer; display: flex; align-items: center; transition: 0.2s; }
+        .exit-node:hover { transform: scale(1.1); }
+
+        /* Viewport Canvas Frame */
+        viewport { padding: 45px; width: 100%; height: 100vh; overflow-y: auto; display: block; }
+        .module-view { display: none; animation: moduleUnveil 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .module-view.active { display: block; }
+
+        @keyframes moduleUnveil { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .module-headline { font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -1px; margin-bottom: 6px; }
+        .module-subtext { color: var(--text-secondary); font-size: 15px; margin-bottom: 40px; }
+
+        /* ================= MODULE SYSTEM VISUALS ================= */
+        
+        /* 1. Metric Matrices (Dashboard) */
+        .matrix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 45px; }
+        .matrix-card { background: var(--glass-panel); border: 1px solid var(--glass-border); padding: 30px; border-radius: 24px; position: relative; overflow: hidden; }
+        .matrix-card h4 { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
+        .matrix-card p { font-family: 'Space Grotesk', sans-serif; font-size: 42px; font-weight: 700; margin-top: 10px; }
+        .matrix-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--cls-primary); }
+        .matrix-card.tech::before { background: var(--cls-tech); }
+        .matrix-card.active-pass::before { background: var(--cls-success); }
+
+        /* 2. Isolated Search Controls File Layer */
+        .search-engine-panel { 
+            background: var(--glass-panel); border: 1px solid var(--glass-border); padding: 20px; 
+            border-radius: 24px; display: flex; gap: 16px; margin-bottom: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .search-input-wrapper { position: relative; flex: 1; }
+        .search-input-wrapper i { position: absolute; left: 18px; top: 16px; color: var(--text-dark); }
+        .search-input-wrapper input { 
+            width: 100%; padding: 16px 16px 16px 52px; background: rgba(5, 8, 16, 0.4); 
+            border: 1px solid var(--glass-border); border-radius: 16px; color: white; font-size: 15px; 
+            outline: none; transition: all 0.3s ease;
+        }
+        .search-input-wrapper input:focus { border-color: var(--cls-primary); background: rgba(5, 8, 16, 0.6); }
+        .engine-filter { 
+            padding: 16px 24px; background: rgba(5, 8, 16, 0.4); border: 1px solid var(--glass-border); 
+            border-radius: 16px; color: white; font-size: 15px; outline: none; cursor: pointer; transition: 0.3s;
+        }
+        .engine-filter:focus { border-color: var(--cls-primary); }
+
+        /* 3. Infinite Cluster Tiles */
+        .cluster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; }
+        .cluster-card { 
+            background: var(--glass-panel); border: 1px solid var(--glass-border); border-radius: 24px; 
+            overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; 
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cluster-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.18); box-shadow: 0 25px 45px rgba(0,0,0,0.5); }
+        .tile-body { padding: 30px; }
+        .tile-badge { 
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 30px; 
+            font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 0.5px;
+        }
+        .bdg-technical { background: rgba(6, 182, 212, 0.12); color: var(--cls-tech); }
+        .bdg-cultural { background: rgba(236, 72, 153, 0.12); color: var(--cls-cultural); }
+        .bdg-sports { background: rgba(249, 115, 22, 0.12); color: var(--cls-sports); }
+        
+        .tile-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 12px; line-height: 1.3; }
+        .tile-desc { color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 25px; }
+        
+        .tile-footer { padding: 22px 30px; background: rgba(5, 8, 16, 0.3); border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; }
+        .node-btn { padding: 12px 24px; border-radius: 12px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .btn-claim { background: linear-gradient(135deg, var(--cls-primary) 0%, #4f46e5 100%); color: white; }
+        .btn-claim:hover { transform: scale(1.03); box-shadow: 0 8px 20px rgba(99,102,241,0.3); }
+        .btn-locked { background: rgba(255,255,255,0.05); color: #475569; cursor: not-allowed; }
+        .btn-purge { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+        .btn-purge:hover { background: #ef4444; color: white; }
+
+        /* 4. Ledger Data Tables */
+        .ledger-container { background: var(--glass-panel); border: 1px solid var(--glass-border); border-radius: 28px; overflow: hidden; }
+        .ledger-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .ledger-table th { padding: 22px 30px; background: rgba(5, 8, 16, 0.5); font-size: 14px; color: var(--text-secondary); font-weight: 600; }
+        .ledger-table td { padding: 22px 30px; border-bottom: 1px solid var(--glass-border); font-size: 14px; }
+        .ledger-table tr:last-child td { border-bottom: none; }
+        .active-pulse-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 30px; font-size: 12px; font-weight: 600; background: rgba(16, 185, 129, 0.1); color: var(--cls-success); }
+        .pulse-dot { width: 6px; height: 6px; background: var(--cls-success); border-radius: 50%; box-shadow: 0 0 10px var(--cls-success); }
+        
+        .state-empty { text-align: center; padding: 100px 20px; color: var(--text-secondary); }
+        .state-empty i { width: 54px; height: 54px; margin-bottom: 20px; opacity: 0.3; color: var(--cls-primary); }
+    </style>
+</head>
+<body>
+
+    <div id="authGateway">
+        <div class="auth-panel">
+            <div class="auth-brand">nexus.hub</div>
+            <div id="authMetaText" class="auth-desc">Deploy credentials to authorize cross-platform network entry</div>
+            
+            <form onsubmit="executeAuthentication(event)">
+                <div class="input-group">
+                    <i data-lucide="shield-user"></i>
+                    <input type="text" id="nodeUserField" placeholder="Campus Identity Matrix / Email" required>
+                </div>
+                <div class="input-group">
+                    <i data-lucide="key-round"></i>
+                    <input type="password" id="nodePassField" placeholder="Security Access Token" required>
+                </div>
+                <button type="submit" id="gateActionButton" class="entry-btn">Verify Node Access</button>
+            </form>
+            
+            <div class="switch-auth" onclick="toggleGatewayContext()">
+                Request structural node change? <span id="contextToggleHighlight">Initialize Account</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="coreApplication">
+        
+        <navigator>
+            <div>
+                <div class="nav-header"><i data-lucide="activity-square" style="color:var(--cls-primary);"></i> NexusEngine</div>
+                <ul class="nav-menu">
+                    <li class="nav-node active" onclick="routeToModule('dashboard', this)"><i data-lucide="layout-grid"></i> Overview Console</li>
+                    <li class="nav-node" onclick="routeToModule('search', this)"><i data-lucide="terminal"></i> Search Clusters</li>
+                    <li class="nav-node" onclick="routeToModule('ledger', this)"><i data-lucide="fingerprint"></i> Identity Ledger</li>
+                </ul>
+            </div>
+            
+            <div class="profile-badge">
+                <div>
+                    <div id="displayProfileName" style="font-weight: 700; font-size: 14px;">Unknown Profile</div>
+                    <div style="font-size: 11px; color: var(--cls-success); display:flex; align-items:center; gap:4px; margin-top:2px;">
+                        <span class="pulse-dot"></span> Node Sync Online
+                    </div>
+                </div>
+                <button class="exit-node" onclick="executeExitSequence()"><i data-lucide="power"></i></button>
+            </div>
+        </navigator>
+
+        <viewport>
+            
+            <div id="mod-dashboard" class="module-view active">
+                <div class="module-headline">System Overview Node</div>
+                <div class="module-subtext">Aggregated array stream of active schedules and global campus modules.</div>
+                
+                <div class="matrix-grid">
+                    <div class="matrix-card">
+                        <h4>Global Array Blocks</h4>
+                        <p id="mtxGlobalCount">0</p>
+                    </div>
+                    <div class="matrix-card tech">
+                        <h4>Technical Deployments</h4>
+                        <p id="mtxTechCount">0 Blocks</p>
+                    </div>
+                    <div class="matrix-card active-pass">
+                        <h4>Allocated Permissions</h4>
+                        <p id="mtxAllocatedCount">0</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 24px; font-family:'Space Grotesk'; font-size:22px;">Highlighted Primary Cluster</h3>
+                <div id="anchoredFeaturedContainer"></div>
+            </div>
+
+            <div id="mod-search" class="module-view">
+                <div class="module-headline">Query Event Clusters</div>
+                <div class="module-subtext">Direct search filtering across cross-department operational parameters.</div>
+                
+                <div class="search-engine-panel">
+                    <div class="search-input-wrapper">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="liveQuerySearch" placeholder="Type event coordinates, names, tags..." onkeyup="processSystemSearch()">
+                    </div>
+                    <select id="clusterDropdownFilter" class="engine-filter" onchange="processSystemSearch()">
+                        <option value="All">All Arrays</option>
+                        <option value="Technical">Technical Block</option>
+                        <option value="Cultural">Cultural Block</option>
+                        <option value="Sports">Sports Block</option>
+                    </select>
+                </div>
+
+                <div class="cluster-grid" id="searchArrayGrid"></div>
+            </div>
+
+            <div id="mod-ledger" class="module-view">
+                <div class="module-headline">Secured Verification Ledger</div>
+                <div class="module-subtext">Your cryptographic student tokens and active verified event keys.</div>
+                
+                <div class="ledger-container">
+                    <table class="ledger-table" id="mainframeLedgerTable">
+                        <thead>
+                            <tr>
+                                <th>Allocated Deployment Key</th>
+                                <th>Cluster Array</th>
+                                <th>Temporal Matrix (Date)</th>
+                                <th>Security State</th>
+                                <th>System Operation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledgerInjectionPoint"></tbody>
+                    </table>
+                    <div id="ledgerEmptyNotification" class="state-empty" style="display: none;">
+                        <i data-lucide="binary"></i>
+                        <p>No active session tokens or ticket structures allocated to this runtime signature.</p>
+                    </div>
+                </div>
+            </div>
+
+        </viewport>
+    </div>
+
+    <script>
+        // System Data Parameters Repository
+        const dynamicDataset = [
+            { id: 101, title: "Alpha-Level 24HR Architecture Hackathon", category: "Technical", date: "June 25, 2026", time: "09:00 AM", venue: "Cyber Lab Alpha", desc: "Build functional software models inside a strict 24-hour sprint environment. Cash prizes up to ₹50,000." },
+            { id: 102, title: "Inter-Campus Athletics Champions Tournament", category: "Sports", date: "June 28, 2026", time: "08:00 AM", venue: "Stadium Quadrant Arena", desc: "The ultimate local college showdown tournament. Bring your gear and represent your branch colors." },
+            { id: 103, title: "Vortex: Multimedia Cultural Fusion Festival", category: "Cultural", date: "July 02, 2026", time: "05:30 PM", venue: "Central Amphitheater", desc: "Live music compositions, inter-departmental choreography battles, and classical runway highlights." },
+            { id: 104, title: "Quantum Computing & Applied Neural Networks Seminar", category: "Technical", date: "July 05, 2026", time: "11:00 AM", venue: "CV Raman Electronics Hall", desc: "Interactive industry panel discussing neural networks, edge computing hardware, and robotics integration." }
+        ];
+
+        let stateVectorPermits = JSON.parse(localStorage.getItem('nexus_permits_vector')) || [];
+        let internalS
